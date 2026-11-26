@@ -1,78 +1,87 @@
-"use client"
+import Link from "next/link"
+import { VideoPlayer } from "@/components/video-player"
+import { TalkButton } from "@/components/talk-button"
+import { USE_CASES } from "@/lib/use-cases"
+import { VIDEO_REVIEWS, WRITTEN_REVIEWS } from "@/lib/testimonials"
 
-import { useEffect, useState } from "react"
+const proof = [
+  { figure: "1,000,000+", label: "minutes of calls answered every month" },
+  { figure: "1,832", label: "service calls handled for one dealership in eight months" },
+  { figure: "24/7", label: "nights, weekends and the lunch rush, on every line" },
+]
 
 export function Hero() {
-  const [wordIndex, setWordIndex] = useState(0)
-  const words = ["Automate", "Analyze", "Transform"]
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setWordIndex((prev) => (prev + 1) % words.length)
-    }, 3000)
-    return () => clearInterval(interval)
-  }, [])
+  const call = USE_CASES.find((u) => u.slug === "receptionist")
+  const review = VIDEO_REVIEWS[0] ?? WRITTEN_REVIEWS[0]
 
   return (
-    <section className="relative overflow-hidden bg-[#070b18] text-white">
-      {/* ===== Background ===== */}
-      <div className="pointer-events-none absolute inset-0">
-        {/* Soft radial glow behind the headline */}
-        <div className="absolute left-1/2 top-[36%] h-[520px] w-[820px] max-w-[95vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/20 blur-[130px]" />
-        {/* Fine grid, faded toward the edges */}
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(148,163,184,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.07) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-            maskImage: "radial-gradient(ellipse 70% 60% at 50% 38%, #000 30%, transparent 100%)",
-            WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 38%, #000 30%, transparent 100%)",
-          }}
-        />
-        {/* Subtle aurora rising from the bottom */}
-        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-blue-700/15 via-blue-800/5 to-transparent" />
-        {/* Fade the section into whatever follows */}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#070b18] to-transparent" />
+    <section className="bg-mist pt-16 text-ink">
+      <div className="mx-auto grid max-w-[1240px] gap-12 px-5 pb-16 pt-14 sm:px-8 md:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-16 lg:pb-20">
+        <div>
+          <h1 className="text-[2.75rem] font-bold leading-[0.98] sm:text-6xl lg:text-[4.25rem]">
+            The phone rings. Your agent answers, and books the job.
+          </h1>
+          <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-ink-soft">
+            OpenFlow builds AI agents that answer your calls, call and text your leads back, and put appointments on
+            your calendar, day and night.
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/partner-intake"
+              className="inline-flex h-12 items-center justify-center rounded-md bg-brand px-6 text-base font-semibold text-white transition-colors hover:bg-brand-deep"
+            >
+              Book a demo
+            </Link>
+            <TalkButton className="inline-flex h-12 items-center justify-center gap-2 rounded-md border border-ink/20 bg-white px-6 text-base font-semibold text-ink transition-colors hover:border-ink/40">
+              Talk to our agent now
+            </TalkButton>
+          </div>
+
+          {review ? (
+            <figure className="mt-10 max-w-[34rem] border-l-2 border-brand pl-5">
+              <blockquote className="text-[1.0625rem] leading-relaxed text-ink">&ldquo;{review.quote}&rdquo;</blockquote>
+              <figcaption className="mt-3 text-sm text-ink-soft">
+                <span className="font-semibold text-ink">{review.name}</span>
+                {review.role ? `, ${review.role}` : ""}, {review.company}
+              </figcaption>
+            </figure>
+          ) : null}
+        </div>
+
+        {call?.video ? (
+          <div>
+            <VideoPlayer
+              src={call.video.src}
+              poster={call.video.poster}
+              title="A real call at a car dealership"
+              length={call.video.length}
+              trackAs="home_hero_receptionist"
+              eager
+              className="shadow-[0_30px_60px_-30px_rgba(6,28,36,0.45)] ring-1 ring-ink/10"
+            />
+            <p className="mt-3 flex items-start gap-2 text-sm text-ink-soft">
+              <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-lamp" aria-hidden />
+              A real call at a five-department car dealership. Voices re-recorded, names removed.
+            </p>
+          </div>
+        ) : null}
       </div>
 
-      {/* ===== Content ===== */}
-      <div className="relative mx-auto max-w-4xl px-6 py-28 md:py-40 text-center">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-blue-100 backdrop-blur-sm animate-fadeInUp">
-          <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
-          AI voice, SMS &amp; email agents
-        </div>
-
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.08]">
-          <span
-            key={wordIndex}
-            className="inline-block bg-gradient-to-r from-blue-400 to-blue-500 bg-clip-text text-transparent animate-fadeInUp"
-          >
-            {words[wordIndex]}
-          </span>{" "}
-          every customer
-          <br className="hidden sm:block" /> experience with AI agents
-        </h1>
-
-        <p className="mx-auto mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-slate-300">
-          OpenFlow AI answers, qualifies, schedules, and follows up across every channel — so your business never misses
-          a call, a lead, or a booking.
-        </p>
-
-        <div className="mt-9 flex flex-col sm:flex-row justify-center gap-3">
-          <a
-            href="/partner-intake"
-            className="rounded-full bg-blue-600 px-7 py-3.5 text-base font-medium shadow-lg shadow-blue-600/30 transition-all duration-200 hover:bg-blue-700 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-600/40"
-          >
-            Get a Demo
-          </a>
-          <a
-            href="/how-it-works"
-            className="rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-base font-medium text-white backdrop-blur-sm transition-all duration-200 hover:bg-white/10 hover:-translate-y-0.5"
-          >
-            How It Works
-          </a>
-        </div>
+      <div className="border-y border-line bg-white">
+        <dl className="mx-auto grid max-w-[1240px] divide-y divide-line px-5 sm:px-8 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {proof.map((p) => (
+            <div key={p.figure} className="py-7 md:px-8 md:first:pl-0 md:last:pr-0">
+              <dt className="sr-only">{p.label}</dt>
+              <dd>
+                <span className="block font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight text-ink">
+                  {p.figure}
+                </span>
+                <span className="mt-1 block text-[0.9375rem] leading-snug text-ink-soft">{p.label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

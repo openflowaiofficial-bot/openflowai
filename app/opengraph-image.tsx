@@ -27,7 +27,7 @@ export default function OpengraphImage() {
               height: 44,
               borderRadius: 12,
               marginRight: 18,
-              background: "linear-gradient(135deg, #2563eb, #0d9488)",
+              background: "linear-gradient(135deg, #0b7a92, #0d9488)",
             }}
           />
           OpenFlow AI

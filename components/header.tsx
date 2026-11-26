@@ -330,7 +330,7 @@ function Header() {
             <Link
               href="/partner-intake"
               onClick={handleNavigation}
-              className="flex items-center rounded-full bg-[#2563eb] px-4 md:px-6 py-2 text-sm md:text-[15px] font-medium text-white shadow-sm transition-all hover:bg-[#1d4ed8] hover:shadow-md"
+              className="flex items-center rounded-md bg-[#0b7a92] px-4 md:px-5 py-2 text-sm md:text-[15px] font-semibold text-white transition-colors hover:bg-[#0a6278]"
             >
               Get a demo
               <svg className="ml-2 h-3 w-3 md:h-4 md:w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -488,7 +488,7 @@ function Header() {
               <Link
                 href="/partner-intake"
                 onClick={handleNavigation}
-                className="w-full flex items-center justify-center rounded-full bg-[#2563eb] px-6 py-3 text-base font-medium text-white shadow-sm transition-all hover:bg-[#1d4ed8] hover:shadow-md"
+                className="w-full flex items-center justify-center rounded-full bg-[#0b7a92] px-6 py-3 text-base font-medium text-white shadow-sm transition-all hover:bg-[#0a6278] hover:shadow-md"
               >
                 Get a demo
                 <svg className="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

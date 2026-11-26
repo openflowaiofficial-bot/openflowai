@@ -53,7 +53,7 @@ export function UseCaseCard({ useCase, index }: { useCase: UseCase; index: numbe
         </div>
       </div>
 
-      <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#070b18] shadow-xl ring-1 ring-gray-900/10">
+      <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#061c24] shadow-xl ring-1 ring-gray-900/10">
         {playing && video ? (
           <video
             src={video.src}
@@ -84,7 +84,7 @@ export function UseCaseCard({ useCase, index }: { useCase: UseCase; index: numbe
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={video.poster} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-                <div className="absolute inset-0 bg-[#070b18]/35 transition-colors group-hover:bg-[#070b18]/25" />
+                <div className="absolute inset-0 bg-[#061c24]/35 transition-colors group-hover:bg-[#061c24]/25" />
               </>
             ) : (
               <div className="pointer-events-none absolute inset-0">
@@ -93,10 +93,10 @@ export function UseCaseCard({ useCase, index }: { useCase: UseCase; index: numbe
             )}
             {ready ? (
               <>
-                <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#070b18]/70 ring-1 ring-white/30 backdrop-blur-sm transition-transform group-hover:scale-105">
+                <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#061c24]/70 ring-1 ring-white/30 backdrop-blur-sm transition-transform group-hover:scale-105">
                   <Play className="ml-1 h-7 w-7 fill-current" />
                 </span>
-                <span className="relative mt-4 rounded-full bg-[#070b18]/70 px-3 py-1 text-sm font-medium text-slate-100">
+                <span className="relative mt-4 rounded-full bg-[#061c24]/70 px-3 py-1 text-sm font-medium text-slate-100">
                   Watch · {video ? video.length : "about 2 min"}
                 </span>
               </>

@@ -13,7 +13,7 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.15 0 0);
 
-  --primary: oklch(0.47 0.17 264);
+  --primary: #0b7a92;
   --primary-foreground: oklch(1 0 0);
 
   --secondary: oklch(0.95 0 0);
@@ -38,7 +38,7 @@
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
 
-  --radius: 1rem;
+  --radius: 0.5rem;
 
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -145,9 +145,42 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Brand palette: taken from the OpenFlow logo's teal. Tailwind's "blue" scale is
+   remapped so every page shares one accent. */
+@theme {
+  --color-blue-50: #eef8fa;
+  --color-blue-100: #d6eff3;
+  --color-blue-200: #aedfe7;
+  --color-blue-300: #78c8d6;
+  --color-blue-400: #3faec2;
+  --color-blue-500: #1594ab;
+  --color-blue-600: #0b7a92;
+  --color-blue-700: #0a6278;
+  --color-blue-800: #0c5062;
+  --color-blue-900: #0e4352;
+  --color-blue-950: #072b37;
+
+  --color-ink: #061c24;
+  --color-ink-soft: #3d5158;
+  --color-mist: #f2f6f6;
+  --color-line: #d7e0e1;
+  --color-brand: #0b7a92;
+  --color-brand-deep: #0a6278;
+  --color-lamp: #f2a81d;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+}
+
 @layer base {
   body {
     @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 }
 
@@ -342,7 +375,7 @@ button {
 
 /* Visible keyboard focus for all interactive elements */
 :where(a, button, [role="button"], input, textarea, select, summary):focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid #0b7a92;
   outline-offset: 2px;
   border-radius: 4px;
 }

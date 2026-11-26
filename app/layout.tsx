@@ -1,13 +1,13 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { RetellWidget } from "@/components/retell-widget"
 import { CookieConsent } from "@/components/cookie-consent"
 import "./globals.css"
 
-const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" })
-const _geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" })
+const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" })
 
 const SITE_URL = "https://www.openflowai.io"
 const TITLE = "OpenFlow AI — AI Voice Agents for Calls, SMS, and Email"
@@ -69,8 +69,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${_geistMono.variable}`}>
-      <body className={`${geistSans.className} antialiased`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+      <body className={`${sans.className} antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

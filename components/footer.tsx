@@ -23,7 +23,9 @@ export function Footer() {
       links: [
         { name: "How It Works", href: "/how-it-works" },
         { name: "Integrations", href: "/integrations" },
-        { name: "Free Guides", href: "/#free-resources" },
+        { name: "Use Cases", href: "/use-cases" },
+        { name: "Free Guides", href: "/resources" },
+        { name: "Security", href: "/security" },
       ],
     },
     {

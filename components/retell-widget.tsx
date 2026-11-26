@@ -116,6 +116,20 @@ export function RetellWidget() {
     }
   }
 
+  // Page buttons ("Talk to our agent now") start the same call as the corner button.
+  const startRef = useRef<() => void>(() => {})
+  startRef.current = () => {
+    if (!isOpen && !isCallActive) {
+      setIsOpen(true)
+      startVoiceCall()
+    }
+  }
+  useEffect(() => {
+    const onStart = () => startRef.current()
+    window.addEventListener("openflow:start-call", onStart)
+    return () => window.removeEventListener("openflow:start-call", onStart)
+  }, [])
+
   return (
     <>
       <button
@@ -129,10 +143,10 @@ export function RetellWidget() {
             setIsOpen(false)
           }
         }}
-        className={`fixed bottom-6 right-6 z-50 w-16 h-16 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center text-white hover:scale-105 ${
+        className={`fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center text-white hover:scale-105 ${
           isCallActive 
             ? "bg-red-500 hover:bg-red-600" 
-            : "bg-gradient-to-r from-blue-500 to-blue-600"
+            : "bg-brand hover:bg-brand-deep"
         }`}
         aria-label={isCallActive ? "End Call" : "Talk to AI"}
       >
@@ -147,7 +161,7 @@ export function RetellWidget() {
       </button>
 
       {isOpen && (
-        <div className="fixed bottom-28 right-6 z-50 w-[320px] max-w-[calc(100vw-48px)] bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200">
+        <div className="fixed bottom-24 right-6 z-50 w-[320px] max-w-[calc(100vw-48px)] bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200">
           <div className="bg-gradient-to-r from-blue-500 to-blue-600 p-4 text-white">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">

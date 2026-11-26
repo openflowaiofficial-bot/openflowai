@@ -66,7 +66,7 @@ export function PlatformShowcase() {
             </p>
             <Button
               size="lg"
-              className="rounded-full bg-[#2563eb] px-6 md:px-8 py-4 md:py-6 text-sm md:text-base font-semibold text-white shadow-lg transition-all hover:bg-[#1e40af] hover:shadow-xl"
+              className="rounded-full bg-[#0b7a92] px-6 md:px-8 py-4 md:py-6 text-sm md:text-base font-semibold text-white shadow-lg transition-all hover:bg-[#1e40af] hover:shadow-xl"
             >
               Explore the platform
               <ArrowRight className="ml-2 h-4 w-4 md:h-5 md:w-5" />

@@ -52,7 +52,7 @@ export default function ReferralPage() {
       <Header />
 
       {/* ===== Hero ===== */}
-      <section className="relative overflow-hidden bg-[#070b18] text-white">
+      <section className="relative overflow-hidden bg-[#061c24] text-white">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-[36%] h-[480px] w-[760px] max-w-[95vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/20 blur-[130px]" />
           <div
@@ -65,7 +65,7 @@ export default function ReferralPage() {
               WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%)",
             }}
           />
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#070b18] to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#061c24] to-transparent" />
         </div>
 
         <div className="relative mx-auto max-w-4xl px-6 pt-28 pb-20 md:pt-36 md:pb-28 text-center">
@@ -206,7 +206,7 @@ export default function ReferralPage() {
       </section>
 
       {/* ===== Proof ===== */}
-      <section className="bg-[#070b18] px-4 sm:px-6 lg:px-8 py-20 md:py-28 text-white">
+      <section className="bg-[#061c24] px-4 sm:px-6 lg:px-8 py-20 md:py-28 text-white">
         <div className="mx-auto max-w-[1100px]">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-semibold uppercase tracking-widest text-blue-400">This is already running</p>

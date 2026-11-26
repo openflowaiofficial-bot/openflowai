@@ -14,7 +14,7 @@ export default function UseCasesPage() {
       <Header />
 
       {/* ===== Hero ===== */}
-      <section className="relative overflow-hidden bg-[#070b18] text-white">
+      <section className="relative overflow-hidden bg-[#061c24] text-white">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-[40%] h-[420px] w-[720px] max-w-[95vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/20 blur-[130px]" />
           <div
@@ -27,7 +27,7 @@ export default function UseCasesPage() {
               WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%)",
             }}
           />
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#070b18] to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#061c24] to-transparent" />
         </div>
 
         <div className="relative mx-auto max-w-4xl px-6 pt-28 pb-16 md:pt-36 md:pb-20 text-center">
