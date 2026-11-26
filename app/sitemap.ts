@@ -20,6 +20,8 @@ const routes = [
   "/products/call-recording",
   "/products/lead-qualification",
   "/referral",
+  "/resources",
+  "/security",
   "/use-cases",
 ]
 

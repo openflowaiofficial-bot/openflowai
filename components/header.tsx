@@ -488,7 +488,7 @@ function Header() {
               <Link
                 href="/partner-intake"
                 onClick={handleNavigation}
-                className="w-full flex items-center justify-center rounded-full bg-[#0b7a92] px-6 py-3 text-base font-medium text-white shadow-sm transition-all hover:bg-[#0a6278] hover:shadow-md"
+                className="w-full flex items-center justify-center rounded-md bg-[#0b7a92] px-6 py-3 text-base font-medium text-white shadow-sm transition-all hover:bg-[#0a6278] hover:shadow-md"
               >
                 Get a demo
                 <svg className="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
