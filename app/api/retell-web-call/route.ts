@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const response = await fetch("https://api.retellai.com/v2/create-web-call", {
+    const response = await fetch("https://api.retellai.com/v3/create-web-call", {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${apiKey}`,
@@ -87,7 +87,13 @@ export async function POST(request: NextRequest) {
     }
 
     const data = await response.json()
-    return NextResponse.json({ accessToken: data.access_token })
+    // v3 returns the transport details the browser SDK needs to join the call.
+    return NextResponse.json({
+      accessToken: data.access_token,
+      callId: data.call_id,
+      transport: data.transport,
+      iceServers: data.ice_servers,
+    })
   } catch (error) {
     console.error("[v0] Error creating web call:", error)
     return NextResponse.json(
