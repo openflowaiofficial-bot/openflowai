@@ -84,6 +84,9 @@ export function RetellWidget() {
       if (retellClientRef.current) {
         await retellClientRef.current.startCall({
           accessToken: data.accessToken,
+          callId: data.callId,
+          transport: data.transport,
+          iceServers: data.iceServers,
         })
       }
     } catch (error: unknown) {

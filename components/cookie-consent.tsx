@@ -51,8 +51,8 @@ export function CookieConsent() {
   if (!visible) return null
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[100] px-4 pb-4">
-      <div className="mx-auto flex max-w-3xl flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-xl sm:flex-row sm:items-center sm:justify-between">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[100] px-4 pb-4">
+      <div className="pointer-events-auto mx-auto flex max-w-3xl flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-xl sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm leading-relaxed text-gray-600">
           We use cookies for analytics and advertising to understand how the site is used. See our{" "}
           <Link href="/cookies" className="font-medium text-blue-600 hover:text-blue-700">
